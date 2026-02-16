@@ -1,0 +1,81 @@
+<div class="task-container">
+  <div class="task-header">
+    <h2>Tasks</h2>
+    <button class="add-btn" (click)="addTask()">+ Add Task</button>
+  </div>
+
+  <section class="task-list">
+    <div *ngIf="tasks.length===0" class="empty">
+      No tasks yet. Add one.
+    </div>
+    <div *ngFor="let task of tasks; trackBy: trackById" class="task-row">
+      <!--View-->
+      <div class="task-view" *ngIf="!task.editing">
+        <input
+          type="checkbox"
+          [(ngModel)]="task.done"
+          disabled
+        />
+
+        <div class="task-title-description">
+          {{task.title}}
+          <div class="separator" *ngIf="task.description">
+            :
+          </div>
+          {{task.description}}
+        </div>
+      </div>
+      <div class="task-actions" *ngIf="!task.editing">
+        <button (click)="startEdit(task)">Edit</button>
+        <button class="danger" (click)="deleteTask(task)">Delete</button>
+      </div>
+
+
+      <!--Edit-->
+      <ng-container *ngIf="task.editing">
+        <div class="task-view">
+          <input
+            type="checkbox"
+            [(ngModel)]="task.done"
+          />
+
+          <div class="task-edit-content">
+            <input
+              type="text"
+              [(ngModel)]="task.title"
+              name="title-{{task.id}}"
+              required
+              minlength="3"
+              maxlength="100"
+              autofocus
+              class="edit-input"
+              #titleModel="ngModel"
+            />
+            <div class="title-error"
+                 [class.visible]="titleModel.invalid && titleModel.touched">
+              <small>Title must be between 3-100 characters</small>
+            </div>
+          </div>
+
+          <input
+            type="text"
+            [(ngModel)]="task.description"
+            class="edit-input"
+          />
+        </div>
+
+        <div class="task-actions">
+          <button
+            type="button"
+            class="primary"
+            (mousedown)="saveEdit(task)"
+            [disabled]="isTitleInvalid(task)">
+            Save
+          </button>
+
+          <button (click)="cancelEdit(task)">Cancel</button>
+        </div>
+      </ng-container>
+    </div>
+  </section>
+</div>

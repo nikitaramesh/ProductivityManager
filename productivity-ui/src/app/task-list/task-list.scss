@@ -1,0 +1,136 @@
+.task-container {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: sans-serif;
+
+  .task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .add-btn {
+      padding: 0.5rem 0.875rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+  }
+
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+
+    .empty {
+      text-align: center;
+      color: #777;
+      margin-top: 1.25rem;
+    }
+
+    .task-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 0.5rem;
+      background-color: #f5f5f5;
+
+      .task-view {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.625rem;
+        cursor: default;
+        user-select: none;
+
+        input[type='checkbox'] {
+          width: 1.2rem;
+          height: 1.2rem;
+          cursor: pointer;
+        }
+
+        .task-title-description {
+          display: flex;
+          flex-direction: row;
+          font-size: 1rem;
+          cursor: default;
+
+          .separator {
+            padding-left: 0.25rem;
+            padding-right: 0.25rem;
+          }
+        }
+      }
+
+      .task-actions {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: flex-end;
+
+        button {
+          padding: 0.375rem 0.625rem;
+          font-size: 0.8125rem;
+          cursor: pointer;
+        }
+
+        button:disabled {
+          background: #d1d5db;
+          color: #6b7280;
+          cursor: not-allowed;
+          opacity: 1;
+        }
+
+        .primary {
+          background-color: #3b82f6;
+          color: white;
+          border: none;
+          border-radius: 0.25rem;
+        }
+
+        .primary[disabled] {
+          background-color: #cccccc;
+          color: white;
+          border: none;
+          border-radius: 0.25rem;
+        }
+
+        .danger {
+          background-color: #ef4444;
+          color: white;
+          border: none;
+          border-radius: 0.25rem;
+        }
+      }
+
+      .task-edit-content {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        .title-error {
+          color: red;
+          font-size: x-small;
+          min-height: 1rem;
+          visibility: hidden;
+
+          &.visible {
+            visibility: visible;
+          }
+        }
+      }
+
+      .edit-input {
+        cursor: text;
+        font-size: 1rem;
+        width: auto;
+      }
+    }
+  }
+}
